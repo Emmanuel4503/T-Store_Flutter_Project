@@ -25,11 +25,10 @@ class OnBoardingController extends GetxController {
     int page = currentPageIndex.value + 1;
     pageController.jumpToPage(page);
   }
-
+  }
   /// Update Current Index & jump to the last Page
   void skipPage() {
      currentPageIndex.value = 2;
     pageController.jumpToPage(2);
   }
-}
 }

@@ -21,17 +21,18 @@ class OnBoardingPage extends StatelessWidget {
             child: Image(
               width: THelperFunctions.screenWidth(context) * 0.8,
               height: THelperFunctions.screenHeight(context) * 0.6,
-              image: const AssetImage(TImages.onBoardingImage1),
+              image: AssetImage(image),
+              fit: BoxFit.contain,
             ),
           ),
           Text(
-            TTexts.onBoardingTitle1,
+            title,
             style: Theme.of(context).textTheme.headlineMedium,
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: TSizes.spaceBtwItems),
           Text(
-            TTexts.onBoardingSubTitle1,
+            subTitle,
             style: Theme.of(context).textTheme.bodyMedium,
             textAlign: TextAlign.center,
           )

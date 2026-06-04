@@ -5,6 +5,7 @@ import 'package:get/utils.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:t_store/features/authentication/screens/password_configuration/forget_password.dart';
 import 'package:t_store/features/authentication/screens/signup/signup.dart';
+import 'package:t_store/navigation_menu.dart';
 import 'package:t_store/utils/constants/colors.dart';
 import 'package:t_store/utils/constants/image_strings.dart';
 import 'package:t_store/utils/constants/sizes.dart';
@@ -57,7 +58,7 @@ class TloginForm extends StatelessWidget {
             const SizedBox(height: TSizes.spaceBtwSections),
         
             /// Sign In Button
-            SizedBox(width: double.infinity, child: ElevatedButton(onPressed: () {}, child: const Text(TTexts.signIn))),
+            SizedBox(width: double.infinity, child: ElevatedButton(onPressed: () => Get.to(() => const NavigationMenu()), child: const Text(TTexts.signIn))),
             const SizedBox(height: TSizes.spaceBtwInputFields),
         
             /// Create Account Button
