@@ -10,9 +10,15 @@ import 'package:t_store/features/personalization/screens/profile/widgets/profile
 import 'package:t_store/utils/constants/image_strings.dart';
 import 'package:t_store/utils/constants/sizes.dart';
 
-class ProfileScreen extends StatelessWidget {
+class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
 
+  @override
+  State<ProfileScreen> createState() => _ProfileScreenState();
+}
+
+class _ProfileScreenState extends State<ProfileScreen> {
+   bool _profileToggle = false;
   @override
   Widget build(BuildContext context) {
     // final controller = UserController.instance;
