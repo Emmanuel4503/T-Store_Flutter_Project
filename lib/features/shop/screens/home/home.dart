@@ -12,6 +12,7 @@ import 'package:t_store/common/widgets/products/product_card/product_card_vertic
 import 'package:t_store/common/widgets/text/section_heading.dart';
 
 import 'package:t_store/common/widgets/image_text_widgets/vertical_image_text.dart';
+import 'package:t_store/features/shop/screens/all_products/all_products.dart';
 import 'package:t_store/features/shop/screens/home/widgets/home_app_bar.dart';
 import 'package:t_store/features/shop/screens/home/widgets/home_categories.dart';
 import 'package:t_store/features/shop/screens/home/widgets/promo_slider.dart';
@@ -71,6 +72,7 @@ class HomeScreen extends StatelessWidget {
     
                      TSectionHeading(
                           title: 'Popular Products',
+                          onPressed: () => Get.to(() => const AllProducts()),
                           textColor: THelperFunctions.isDarkMode(context) ? Colors.white : Colors.black,
                         ),
 

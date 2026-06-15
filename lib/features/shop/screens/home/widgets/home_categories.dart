@@ -1,6 +1,9 @@
 
 import 'package:flutter/material.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:t_store/common/widgets/image_text_widgets/vertical_image_text.dart';
+import 'package:t_store/features/shop/screens/sub_category/sub_category.dart';
 import 'package:t_store/utils/constants/image_strings.dart';
 
 class THomeCategories extends StatelessWidget {
@@ -21,7 +24,7 @@ class THomeCategories extends StatelessWidget {
             image: TImages.shoeIcon,
             title: 'Shoes',
             iconSize: 56,
-            onTap: () {},
+            onTap: () => Get.to(() => const SubCategoriesScreen()),
           ); // TVerticalImageText
         },
       ), // ListView.builder

@@ -7,6 +7,7 @@ import 'package:t_store/common/widgets/custom_shapes/containers/search_container
 import 'package:t_store/common/widgets/layouts/grid_layout.dart';
 import 'package:t_store/common/widgets/products/cart/cart_menu_icon.dart';
 import 'package:t_store/common/widgets/text/section_heading.dart';
+import 'package:t_store/features/shop/screens/all_brands/all_brands.dart';
 
 import 'package:t_store/features/shop/screens/store/widgets/category_tab.dart';
 import 'package:t_store/utils/constants/colors.dart';
@@ -69,9 +70,9 @@ class Store extends StatelessWidget {
                         ),
       
                         //featured brands
-                        const TSectionHeading(
+                        TSectionHeading(
                           title: 'Featured Brands',
-                          // onPressed: () => Get.to(()=> const AllBrandsScreen()),
+                          onPressed: () => Get.to(()=> const AllBrandsScreen()),
                         ),
                         const SizedBox(
                           height: TSizes.spaceBtwItems / 1.5,
