@@ -18,7 +18,7 @@ class OnBoardingController extends GetxController {
   }
 
   /// Update Current Index & jump to next page
-  void nextPage() {
+  void nextPage(BuildContext context) {
     if (currentPageIndex.value == 2) {
   Get.offAll( const LoginScreen());
   } else{

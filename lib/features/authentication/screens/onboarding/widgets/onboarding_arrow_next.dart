@@ -6,8 +6,8 @@ import 'package:t_store/utils/constants/sizes.dart';
 import 'package:t_store/utils/device/device_utility.dart';
 import 'package:t_store/utils/helpers/helper_functions.dart';
 
-class OnboardingArrow extends StatelessWidget {
-   OnboardingArrow({
+class OnBoardingNextButton extends StatelessWidget {
+  const OnBoardingNextButton({
     super.key,
   });
 
@@ -18,10 +18,10 @@ class OnboardingArrow extends StatelessWidget {
       right: TSizes.defaultSpace,
       bottom: TDeviceUtils.getBottomNavigationBarHeight(),
       child: ElevatedButton(
-        onPressed: () => OnBoardingController.instance.nextPage(),
-        style: ElevatedButton.styleFrom(shape: const CircleBorder(), backgroundColor: dark ? TColors.light : TColors.dark), // Crucial for making it a circular next button!
+        onPressed: () => OnBoardingController.instance.nextPage(context),
+        style: ElevatedButton.styleFrom(shape: const CircleBorder(), backgroundColor: dark ? TColors.primary : Colors.black),
         child: const Icon(Iconsax.arrow_right_3),
-      ), // ElevatedButton
+      ),
     );
   }
 }

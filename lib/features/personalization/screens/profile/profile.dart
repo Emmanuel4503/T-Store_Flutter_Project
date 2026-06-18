@@ -10,18 +10,13 @@ import 'package:t_store/features/personalization/screens/profile/widgets/profile
 import 'package:t_store/utils/constants/image_strings.dart';
 import 'package:t_store/utils/constants/sizes.dart';
 
-class ProfileScreen extends StatefulWidget {
+class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
 
   @override
-  State<ProfileScreen> createState() => _ProfileScreenState();
-}
-
-class _ProfileScreenState extends State<ProfileScreen> {
-   bool _profileToggle = false;
-  @override
   Widget build(BuildContext context) {
-    // final controller = UserController.instance;
+    final controller = Get.put(UserController());
+
     return Scaffold(
       appBar: const TAppBar(
         showBackArrow: true,
@@ -32,102 +27,90 @@ class _ProfileScreenState extends State<ProfileScreen> {
           padding: const EdgeInsets.all(TSizes.defaultSpace),
           child: Column(
             children: [
-              //profile picture
+              // Profile picture
               SizedBox(
                 width: double.infinity,
                 child: Column(
                   children: [
-                    const TCircularImage(
-                      image: TImages.user,
-                      width: 80,
-                      height: 80,
-                    ),
+                    Obx(() {
+                      final networkImage = controller.user.value.profilePicture;
+                      final image = networkImage.isNotEmpty ? networkImage : TImages.user;
+                      return TCircularImage(
+                        image: image,
+                        width: 80,
+                        height: 80,
+                        isNetworkImage: networkImage.isNotEmpty,
+                      );
+                    }),
                     TextButton(
-                        onPressed: () => Get.off(() => const ChangeName()),
-                        child: const Text('Change Profile Picture'))
+                      onPressed: () => Get.to(() => const ChangeName()),
+                      child: const Text('Change Profile Picture'),
+                    ),
                   ],
                 ),
               ),
-              const SizedBox(
-                height: TSizes.spaceBtwItems / 2,
-              ),
+              const SizedBox(height: TSizes.spaceBtwItems / 2),
               const Divider(),
-              const SizedBox(
-                height: TSizes.spaceBtwItems,
-              ),
-              const TSectionHeading(
-                title: 'Profile Information',
-                showActionButton: false,
-              ),
-              const SizedBox(
-                height: TSizes.spaceBtwItems,
-              ),
+              const SizedBox(height: TSizes.spaceBtwItems),
 
-              TProfileMenu(
-                onPressed: ()=> Get.off(()=>const ChangeName()) ,
-                title: 'Name', 
-                value: '' ,
-                // controller.user.value.fullName
-              ),
-              TProfileMenu(
-                onPressed: () {},
-                title: 'Username',
-                value: '',
-                // controller.user.value.username
-              ),
-              const SizedBox(
-                height: TSizes.spaceBtwItems,
-              ),
+              // Profile Information
+              const TSectionHeading(title: 'Profile Information', showActionButton: false),
+              const SizedBox(height: TSizes.spaceBtwItems),
+
+              Obx(() => TProfileMenu(
+                    onPressed: () => Get.to(() => const ChangeName()),
+                    title: 'Name',
+                    value: controller.user.value.fullName,
+                  )),
+              Obx(() => TProfileMenu(
+                    onPressed: () {},
+                    title: 'Username',
+                    value: controller.user.value.username,
+                  )),
+              const SizedBox(height: TSizes.spaceBtwItems),
               const Divider(),
-              const SizedBox(
-                height: TSizes.spaceBtwItems,
-              ),
-              const TSectionHeading(
-                title: 'Personal Information',
-                showActionButton: false,
-              ),
-              TProfileMenu(
-                onPressed: () {},
-                title: 'User ID',
-                value: '',
-                // controller.user.value.username
-                icon: Iconsax.copy,
-              ),
-              TProfileMenu(
-                onPressed: () {},
-                title: 'E-mail',
-                value: '',
-                // controller.user.value.email
-              ),
-              TProfileMenu(
-                onPressed: () {},
-                title: 'Phone Number',
-                // controller.user.value.phoneNumber
-                value: '+234 809 20579 59',
-              ),
+              const SizedBox(height: TSizes.spaceBtwItems),
+
+              // Personal Information
+              const TSectionHeading(title: 'Personal Information', showActionButton: false),
+              Obx(() => TProfileMenu(
+                    onPressed: () {},
+                    title: 'User ID',
+                    value: controller.user.value.id,
+                    icon: Iconsax.copy,
+                  )),
+              Obx(() => TProfileMenu(
+                    onPressed: () {},
+                    title: 'E-mail',
+                    value: controller.user.value.email,
+                  )),
+              Obx(() => TProfileMenu(
+                    onPressed: () {},
+                    title: 'Phone Number',
+                    value: controller.user.value.phoneNumber,
+                  )),
               TProfileMenu(
                 onPressed: () {},
                 title: 'Gender',
-                value: 'male',
+                value: 'Male',
               ),
               TProfileMenu(
                 onPressed: () {},
                 title: 'Date of Birth',
-                value: '29 Oct, 1995',
+                value: '',
               ),
 
               const Divider(),
-              const SizedBox(
-                height: TSizes.spaceBtwItems,
-              ),
+              const SizedBox(height: TSizes.spaceBtwItems),
 
+              // Close Account — wired to UserController.deleteAccountWarningPopup()
               TextButton(
-                  onPressed: (){},
-                  // controller.user.value.phoneNumber
-                  child: const Text(
-                    'Close Account',
-                    style: TextStyle(color: Colors.red),
-                  ))
+                onPressed: () => controller.deleteAccountWarningPopup(),
+                child: const Text(
+                  'Close Account',
+                  style: TextStyle(color: Colors.red),
+                ),
+              ),
             ],
           ),
         ),

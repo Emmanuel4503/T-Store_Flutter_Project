@@ -10,6 +10,7 @@ import 'package:t_store/common/widgets/layouts/list_tile/settings_menu_tile.dart
 import 'package:t_store/common/widgets/layouts/list_tile/user_profile_tile.dart';
 
 import 'package:t_store/common/widgets/text/section_heading.dart';
+import 'package:t_store/data/repositories/authentication/authentication_repository.dart';
 import 'package:t_store/features/personalization/screens/address/address.dart';
 import 'package:t_store/features/personalization/screens/profile/profile.dart';
 import 'package:t_store/features/shop/screens/order/order.dart';
@@ -71,6 +72,22 @@ class SettingsScreen extends StatelessWidget {
                   TSettingsMenuTile(icon: Iconsax.location, title: 'Geolocation', subtitle: 'Set recommendation based on location', trailing: Switch(value: true, onChanged: (value){}),),
                   TSettingsMenuTile(icon: Iconsax.security_user, title: 'Safe Mode', subtitle: 'Search result is safe for all ages', trailing: Switch(value: false, onChanged: (value){}),),
                   TSettingsMenuTile(icon: Iconsax.image, title: 'HD Image Quality', subtitle: 'Set image quality to be seen', trailing: Switch(value: false, onChanged: (value){}),),
+
+                  /// ── Logout Button ──
+                  const SizedBox(height: TSizes.spaceBtwSections),
+                  SizedBox(
+                    width: double.infinity,
+                    child: OutlinedButton.icon(
+                      onPressed: () => AuthenticationRepository.instance.logout(),
+                      icon: const Icon(Iconsax.logout, color: Colors.red),
+                      label: const Text('Logout', style: TextStyle(color: Colors.red)),
+                      style: OutlinedButton.styleFrom(
+                        side: const BorderSide(color: Colors.red),
+                        padding: const EdgeInsets.symmetric(vertical: TSizes.md),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: TSizes.spaceBtwSections),
 
                 ],
               ),

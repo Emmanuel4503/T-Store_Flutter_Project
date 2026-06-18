@@ -1,34 +1,28 @@
 import 'package:flutter/material.dart';
-import 'package:get/get_core/src/get_main.dart';
-import 'package:get/get_instance/src/extension_instance.dart';
-import 'package:iconsax/iconsax.dart';
-import 'package:smooth_page_indicator/smooth_page_indicator.dart';
+import 'package:get/get.dart';
 import 'package:t_store/features/authentication/controllers/controllers.onboarding/onboarding_controller.dart';
 import 'package:t_store/features/authentication/screens/onboarding/widgets/onboarding_arrow_next.dart';
 import 'package:t_store/features/authentication/screens/onboarding/widgets/onboarding_bottom_navigation.dart';
+
 import 'package:t_store/features/authentication/screens/onboarding/widgets/onboarding_page.dart';
 import 'package:t_store/features/authentication/screens/onboarding/widgets/onboarding_skip.dart';
-import 'package:t_store/utils/constants/colors.dart';
 import 'package:t_store/utils/constants/image_strings.dart';
-import 'package:t_store/utils/constants/sizes.dart';
 import 'package:t_store/utils/constants/text_strings.dart';
-import 'package:t_store/utils/device/device_utility.dart';
-import 'package:t_store/utils/helpers/helper_functions.dart';
 
-class OnboardingScreen extends StatelessWidget {
-  const OnboardingScreen({super.key});
+class OnBoardingScreen extends StatelessWidget {
+  const OnBoardingScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     final controller = Get.put(OnBoardingController());
-  
     return Scaffold(
       body: Stack(
         children: [
+          //horizontal scrollable pages
           PageView(
-          controller: controller.pageController,
-          onPageChanged: controller.updatePageIndicator,
-             children: const [
+            controller: controller.pageController,
+            onPageChanged: controller.updatePageIndicator,
+            children: [
               OnBoardingPage(
                 image: TImages.onBoardingImage1,
                 title: TTexts.onBoardingTitle1,
@@ -46,17 +40,20 @@ class OnboardingScreen extends StatelessWidget {
               ),
             ],
           ),
-         
-         const OnBoardingSkip(),
 
-        /// /// Dot Navigation SmoothPageIndicator
-         OnBoardingDotNavigation() ,// Positioned
+          //skip button
+          const OnBoardingSkip(),
 
-         OnboardingArrow() // Positioned
+          //Dot Navigation SmoothPageIndicator
+          OnBoardingDotNavigation(),
 
+          //circular button
+          const OnBoardingNextButton()
         ],
       ),
     );
   }
 }
+
+
 
