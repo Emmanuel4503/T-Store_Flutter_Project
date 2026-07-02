@@ -1,14 +1,15 @@
-
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:t_store/common/widgets/shimmers/shimmer_effect.dart';
 import 'package:t_store/utils/constants/sizes.dart';
 
 class TRoundedImage extends StatelessWidget {
-   const TRoundedImage({
+  const TRoundedImage({
     super.key,
     this.width,
-    this.height ,
+    this.height,
     required this.imageUrl,
-    this.applyImageRadius = false,
+    this.applyImageRadius = true,
     this.border,
     this.backgroundColor,
     this.fit = BoxFit.contain,
@@ -43,15 +44,22 @@ class TRoundedImage extends StatelessWidget {
           borderRadius: BorderRadius.circular(borderRadius),
         ),
         child: ClipRRect(
-          borderRadius: applyImageRadius
-              ? BorderRadius.circular(borderRadius)
+          borderRadius: applyImageRadius 
+              ? BorderRadius.circular(borderRadius) 
               : BorderRadius.zero,
-          child: Image(
-            fit: fit,
-            image: isNetworkImage
-                ? NetworkImage(imageUrl)
-                : AssetImage(imageUrl) as ImageProvider,
-          ),
+          child: isNetworkImage
+              ? CachedNetworkImage(
+                  fit: fit,
+                  imageUrl: imageUrl,
+                  // Use the shimmer effect while the image downloads
+                  progressIndicatorBuilder: (context, url, downloadProgress) => 
+                      TShimmerEffect(width: width ?? 55, height: height ?? 55),
+                  errorWidget: (context, url, error) => const Icon(Icons.error),
+                )
+              : Image(
+                  image: AssetImage(imageUrl),
+                  fit: fit,
+                ),
         ),
       ),
     );

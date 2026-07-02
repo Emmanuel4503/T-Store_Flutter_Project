@@ -4,7 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 
 import 'package:t_store/data/repositories/authentication/authentication_repository.dart';
-import 'package:t_store/data/user/user_repository.dart';
+import 'package:t_store/data/repositories/user/user_repository.dart';
 
 import 'package:t_store/features/authentication/models/user_model.dart';
 import 'package:t_store/features/authentication/screens/login/login.dart';

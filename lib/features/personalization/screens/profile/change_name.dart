@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:t_store/common/widgets/app_bar/app_bar.dart';
+import 'package:t_store/features/personalization/controllers/update_name_controller.dart';
 import 'package:t_store/utils/constants/sizes.dart';
 import 'package:t_store/utils/constants/text_strings.dart';
 import 'package:t_store/utils/validators/validation.dart';
@@ -13,7 +14,7 @@ class ChangeName extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // final controller = Get.put(UpdateNameController());
+    final controller = Get.put(UpdateNameController());
     return Scaffold(
       appBar: TAppBar(
         showBackArrow: true,
@@ -34,12 +35,12 @@ class ChangeName extends StatelessWidget {
           ///text field and button
           
           Form(
-          //  key: controller.updateUserNameFormKey,
+           key: controller.updateUserNameFormKey,
             child: Column(
               children: [
                 TextFormField(
-                  // controller: controller.firstName,
-                  // validator: (value)=> TValidator.validateEmptyText('First Name', value),
+                  controller: controller.firstName,
+                  validator: (value)=> TValidator.validateEmptyText('First Name', value),
                   expands: false,
                   decoration: const InputDecoration(
                     labelText: TTexts.firstName,
@@ -48,8 +49,8 @@ class ChangeName extends StatelessWidget {
                 ),
                 const SizedBox(height: TSizes.spaceBtwInputFields,),
                 TextFormField(
-                  // controller: controller.lastName,
-                  // validator: (value)=> TValidator.validateEmptyText('Last Name', value),
+                  controller: controller.lastName,
+                  validator: (value)=> TValidator.validateEmptyText('Last Name', value),
                   expands: false,
                   decoration: const InputDecoration(
                     labelText: TTexts.lastName,
@@ -63,10 +64,7 @@ class ChangeName extends StatelessWidget {
           const SizedBox(height: TSizes.spaceBtwSections,),
           SizedBox(
             width: double.infinity,
-            child: ElevatedButton(
-              onPressed: (){}, 
-              // onPressed: ()=> controller.updateName(),
-            child: const Text('Save')),
+            child: ElevatedButton(onPressed: ()=> controller.updateUserName(), child: const Text('Save')),
           )
           
           ],

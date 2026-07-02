@@ -1,26 +1,16 @@
 import 'package:flutter/material.dart';
-import 'package:get/get_core/src/get_main.dart';
-import 'package:get/get_navigation/src/extension_navigation.dart';
-import 'package:t_store/common/widgets/app_bar/app_bar.dart';
-import 'package:t_store/common/widgets/custom_shapes/containers/circular_container.dart';
+import 'package:get/get.dart';
 import 'package:t_store/common/widgets/custom_shapes/containers/primary_header_container.dart';
 import 'package:t_store/common/widgets/custom_shapes/containers/search_container.dart';
-import 'package:t_store/common/widgets/custom_shapes/curved/curved_edges.dart';
 import 'package:t_store/common/widgets/layouts/grid_layout.dart';
-import 'package:t_store/common/widgets/productcart/cart_menu_icon.dart';
 import 'package:t_store/common/widgets/products/product_card/product_card_vertical.dart';
 import 'package:t_store/common/widgets/text/section_heading.dart';
-
-import 'package:t_store/common/widgets/image_text_widgets/vertical_image_text.dart';
 import 'package:t_store/features/shop/screens/all_products/all_products.dart';
 import 'package:t_store/features/shop/screens/home/widgets/home_app_bar.dart';
 import 'package:t_store/features/shop/screens/home/widgets/home_categories.dart';
 import 'package:t_store/features/shop/screens/home/widgets/promo_slider.dart';
-import 'package:t_store/utils/constants/colors.dart';
 import 'package:t_store/utils/constants/image_strings.dart';
 import 'package:t_store/utils/constants/sizes.dart';
-import 'package:t_store/utils/constants/text_strings.dart';
-import 'package:iconsax/iconsax.dart';
 import 'package:t_store/utils/helpers/helper_functions.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -32,62 +22,86 @@ class HomeScreen extends StatelessWidget {
       body: SingleChildScrollView(
         child: Column(
           children: [
+            //header
             const TprimaryHeaderContainer(
               child: Column(
                 children: [
-                  /// -- Appbar -- Tutorial [Section # 3, Video # 3]
+                  //appbar
                   THomeAppBar(),
-                  SizedBox(height: TSizes.spaceBtwSections),
+                  SizedBox(
+                    height: TSizes.spaceBtwSections,
+                  ),
 
-                  /// -- Searchbar -- Tutorial [Section # 3, Video # 4]
+                  //searchbar
                   TSearchContainer(text: 'Search in Store'),
-                  SizedBox(height: TSizes.spaceBtwSections),
+                  SizedBox(
+                    height: TSizes.spaceBtwSections,
+                  ),
 
-                  /// -- Categories -- Tutorial [Section # 3, Video # 4]
+                  //categories
                   Padding(
                     padding: EdgeInsets.only(left: TSizes.defaultSpace),
                     child: Column(
                       children: [
-                        /// -- Heading
-                        TSectionHeading(title: 'Popular Categories', showActionButton: false, textColor: Colors.white),
-                        SizedBox(height: TSizes.spaceBtwItems),
+                        //heading
+                        TSectionHeading(
+                          title: 'Popular Categories',
+                          showActionButton: false,
+                          textColor: Colors.white,
+                        ),
+                        SizedBox(
+                          height: TSizes.spaceBtwItems,
+                        ),
 
-                        /// Categories
-                        THomeCategories(), // SizedBox
+                        //categories
+                        THomeCategories()
                       ],
-                    ), // Column
-                  ) // Padding
+                    ),
+                  ),
+                  SizedBox(height: TSizes.spaceBtwSections,)
                 ],
               ),
-            ), // 
+            ),
 
-            // body
- Padding(
-              padding: const EdgeInsets.all(TSizes.defaultSpace),
-              child: Column(
-                children: [
-                  /// -- Promo Slider -- Tutorial [Section # 3, Video # 6]
-                  const TPromoSlider(banners: [TImages.promoBanner1, TImages.promoBanner2, TImages.promoBanner3]),
-                  const SizedBox(height: TSizes.spaceBtwSections),
-    
+            //body
+            Padding(
+                padding: const EdgeInsets.all(TSizes.defaultSpace),
+                child: Column(
+                  children: [
+                    //promo slider
+                    const TPromoSlider(
+                      banners: [
+                        TImages.promoBanner1,
+                        TImages.promoBanner2,
+                        TImages.promoBanner3,
+                      ],
+                    ),
+
+                    const SizedBox(
+                      height: TSizes.spaceBtwSections,
+                    ),
+
                      TSectionHeading(
                           title: 'Popular Products',
-                          onPressed: () => Get.to(() => const AllProducts()),
                           textColor: THelperFunctions.isDarkMode(context) ? Colors.white : Colors.black,
+                          onPressed: ()=> Get.to(()=>const AllProducts()),
                         ),
 
                         const SizedBox(
                       height: TSizes.spaceBtwItems,
                     ),
-                  /// -- Popular Products -- Tutorial [Section # 3, Video # 7]
-                  TGridLayout(itemCount: 6, itemBuilder: (_, index) => const TProductCardVertical()),
-                ],
-              ),
-            ), // Padding
 
+                    //popular products
+                    TGridLayout(itemCount: 4, itemBuilder: (_ , index ) => const TProductCardVertical(),),
+                   
+                  ],
+                ))
           ],
         ),
       ),
     );
   }
 }
+
+
+// TprimaryHeaderContainer

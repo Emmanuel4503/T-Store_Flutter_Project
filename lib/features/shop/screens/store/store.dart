@@ -7,6 +7,7 @@ import 'package:t_store/common/widgets/custom_shapes/containers/search_container
 import 'package:t_store/common/widgets/layouts/grid_layout.dart';
 import 'package:t_store/common/widgets/products/cart/cart_menu_icon.dart';
 import 'package:t_store/common/widgets/text/section_heading.dart';
+import 'package:t_store/features/shop/controllers/category_controller.dart';
 import 'package:t_store/features/shop/screens/all_brands/all_brands.dart';
 
 import 'package:t_store/features/shop/screens/store/widgets/category_tab.dart';
@@ -19,8 +20,10 @@ class Store extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final categories = CategoryController.instance.featuredCategories;
+
     return DefaultTabController(
-      length: 5,
+      length: categories.length,
       child: Scaffold(
         appBar: TAppBar(
           
@@ -89,41 +92,18 @@ class Store extends StatelessWidget {
                   ),
       
                   //tabs
-                    bottom: const TTapBar(
-
-                      tabs: [
-                      Tab(
-                        child: Text('Sports'),
-                      ),
-                      Tab(
-                        child: Text('Furniture'),
-                      ),
-                      Tab(
-                        child: Text('Electronics'),
-                      ),
-                      Tab(
-                        child: Text('Clothes'),
-                      ),
-                      Tab(
-                        child: Text('Cosmetics'),
-                      ),
-                    ]),
+                 bottom: TabBar(
+  tabs: categories.map((category) => Tab(child: Text(category.name))).toList(),
+),
       
                 )
               ];
             },
-            body: const TabBarView(
-              children: [
-                
-                
-                TCategoryTab(),
-                TCategoryTab(),
-                TCategoryTab(),
-                TCategoryTab(),
-                TCategoryTab(),
-
-              ],
-            )),
+          body: TabBarView(
+  children: categories.map((category) => TCategoryTab(category: category)).toList(),
+), // TabBarView 
+            
+            ),
       ),
     );
   }
