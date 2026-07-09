@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:readmore/readmore.dart';
 import 'package:t_store/common/widgets/text/section_heading.dart';
+import 'package:t_store/features/shop/models/product_model.dart';
 import 'package:t_store/features/shop/screens/product_details/widgets/bottom_add_to_cart_widget.dart';
 import 'package:t_store/features/shop/screens/product_details/widgets/product_attributes.dart';
 import 'package:t_store/features/shop/screens/product_details/widgets/product_detail_image_slider.dart';
@@ -12,20 +13,21 @@ import 'package:t_store/features/shop/screens/product_reviews/product_reviews.da
 import 'package:t_store/utils/constants/sizes.dart';
 
 class ProductDetailScreen extends StatelessWidget {
-  const ProductDetailScreen({super.key});
+  const ProductDetailScreen({super.key, required this.product});
+
+  final ProductModel product;
 
   @override
   Widget build(BuildContext context) {
-
     return Scaffold(
       bottomNavigationBar: const TBottomAddToCart(),
       body: SingleChildScrollView(
         child: Column(
           children: [
-            //product image slider
-            const TProductImageSlider(),
+            /// 1 - Product Image Slider
+            TProductImageSlider(product: product),
 
-            //product details
+            /// 2 - Product Details
             Padding(
               padding: const EdgeInsets.only(
                   right: TSizes.defaultSpace,
@@ -33,60 +35,53 @@ class ProductDetailScreen extends StatelessWidget {
                   bottom: TSizes.defaultSpace),
               child: Column(
                 children: [
-                  //rating and share button
+                  /// Rating and Share Button
                   const TRatingAndShare(),
 
-                  //price, title, stock, &brand
-                  const TProductMetaData(),
+                  /// Price, Title, Stock, & Brand
+                  TProductMetaData(product: product),
 
-                  //attributes
-                  const TProductAttributes(),
-                  const SizedBox(
-                    height: TSizes.spaceBtwSections,
-                  ),
+                  /// Attributes
+                  TProductAttributes(product: product),
+                  const SizedBox(height: TSizes.spaceBtwSections),
 
-                  //checkout button
+                  /// Checkout Button
                   SizedBox(
                       width: double.infinity,
                       child: ElevatedButton(
                           onPressed: () {}, child: const Text('Checkout'))),
-                  const SizedBox(
-                    height: TSizes.spaceBtwSections,
-                  ),
-                  //description
+                  const SizedBox(height: TSizes.spaceBtwSections),
+
+                  /// Description
                   const TSectionHeading(
                     title: 'Description',
                     showActionButton: false,
                   ),
-                  const SizedBox(
-                    height: TSizes.spaceBtwItems,
-                  ),
-                  const ReadMoreText(
-                    'This is a product description for blue nike sleeve less vest. There are more things that can be added but i am not in the mood to add them',
+                  const SizedBox(height: TSizes.spaceBtwItems),
+                  ReadMoreText(
+                    product.description ?? '',
                     trimLines: 2,
                     trimMode: TrimMode.Line,
                     trimCollapsedText: ' Show more',
                     trimExpandedText: ' Less',
-                    moreStyle:
-                        TextStyle(fontSize: 14, fontWeight: FontWeight.w800),
-                    lessStyle:
-                        TextStyle(fontSize: 14, fontWeight: FontWeight.w800),
+                    moreStyle: const TextStyle(fontSize: 14, fontWeight: FontWeight.w800),
+                    lessStyle: const TextStyle(fontSize: 14, fontWeight: FontWeight.w800),
                   ),
 
-                  //reviews
+                  /// Reviews
                   const Divider(),
-                  const SizedBox(height: TSizes.spaceBtwItems,),
+                  const SizedBox(height: TSizes.spaceBtwItems),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      const TSectionHeading(title: 'Reviews (199)',  showActionButton: false,),
+                      const TSectionHeading(title: 'Reviews (199)', showActionButton: false),
                       IconButton(
-                        icon: const Icon(Iconsax.arrow_right_3, size: 18,),
+                        icon: const Icon(Iconsax.arrow_right_3, size: 18),
                         onPressed: () => Get.to(() => const ProductReviewsScreen()),
                       ),
                     ],
                   ),
-                  const SizedBox(height: TSizes.spaceBtwSections,)
+                  const SizedBox(height: TSizes.spaceBtwSections)
                 ],
               ),
             )
